@@ -18,7 +18,7 @@ jobs:
           gradle build --console=plain --stacktrace > build.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            grep -nE "error:|warning: \[|What went wrong|Caused by|Could not|FAILED|Exception" build.log | head -40 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+            grep -nE -A3 "error:" build.log | head -40 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
           fi
           exit $rc
       - uses: actions/upload-artifact@v4
