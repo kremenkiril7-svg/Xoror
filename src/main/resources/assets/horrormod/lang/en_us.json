@@ -1,5 +1,16 @@
 {
   "item.horrormod.statue": "Strange Statuette",
   "entity.horrormod.statue": "Statuette",
-  "entity.horrormod.monster": "The Awakened"
+  "entity.horrormod.monster": "The Awakened",
+  "item.horrormod.pistol": "Pistol",
+  "item.horrormod.smg": "SMG",
+  "item.horrormod.ak": "AK-47",
+  "item.horrormod.knife": "Knife",
+  "item.horrormod.bat": "Bat",
+  "item.horrormod.katana": "Katana",
+  "item.horrormod.gingerbread": "Gingerbread",
+  "item.horrormod.pie": "Meat Pie",
+  "item.horrormod.candy": "Candy",
+  "item.horrormod.medkit": "Medkit",
+  "item.horrormod.music_box": "Music Box"
 }

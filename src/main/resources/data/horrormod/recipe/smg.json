@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["III", "RPR"], "key": {"I": "minecraft:iron_ingot", "R": "minecraft:redstone", "P": "horrormod:pistol"}, "result": {"id": "horrormod:smg", "count": 1}}

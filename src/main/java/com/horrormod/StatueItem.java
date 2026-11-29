@@ -30,13 +30,14 @@ public class StatueItem extends Item {
         s.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
                 pl != null ? pl.getYaw() + 180f : 0f, 0f);
         s.addAnger(10);
+        if (pl != null) s.setOwner(pl.getUuid());
         sw.spawnEntity(s);
         sw.playSound(null, pos, SoundEvents.BLOCK_STONE_PLACE, SoundCategory.BLOCKS, 1f, 0.5f);
         ctx.getStack().decrement(1);
         if (pl instanceof ServerPlayerEntity sp) {
-            sp.sendMessage(Text.literal("Ты поставил её на землю, как вещь. Она обиделась...")
+            sp.sendMessage(Text.literal("Ты поставил её на землю. Shift + ПКМ, чтобы забрать обратно.")
                     .formatted(Formatting.DARK_GRAY, Formatting.ITALIC), false);
-            Dialogue.start(sp, s);
+            Dialogue.open(sp, s);
         }
         return ActionResult.SUCCESS;
     }

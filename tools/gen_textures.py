@@ -21,15 +21,15 @@ def rect(img, x0, y0, x1, y1, color):
             px[x, y] = color
 
 # ---- Монстр 128x128 (голова uv(0,0), 10x10x10 -> лицо x10..19, y10..19)
-m = noisy(128, 128, (30, 24, 26), 14, 1)
+m = noisy(128, 128, (24, 16, 18), 14, 1)
 random.seed(7)
 px = m.load()
 for _ in range(500):  # тёмные полосы шерсти
     x, y = random.randint(0, 127), random.randint(0, 120)
     for k in range(random.randint(2, 7)):
         px[x, min(127, y + k)] = (12, 9, 10, 255)
-for _ in range(120):  # кровавые пятна
-    px[random.randint(0, 127), random.randint(0, 127)] = (90, 10, 12, 255)
+for _ in range(420):  # кровавые пятна и вены
+    px[random.randint(0, 127), random.randint(0, 127)] = (130, 8, 10, 255)
 rect(m, 10, 10, 19, 19, (22, 16, 18, 255))          # лицо
 rect(m, 11, 13, 13, 14, (255, 30, 20, 255))         # глаза
 rect(m, 16, 13, 18, 14, (255, 30, 20, 255))
@@ -75,3 +75,54 @@ rect(ic, 12, 6, 12, 10, d)
 rect(ic, 5, 12, 10, 14, d)     # ноги/постамент
 ic.save(OUT + "item/statue.png")
 print("textures ok")
+
+
+# ---- Иконки новых предметов 16x16
+def icon(name, drawer):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    drawer(im)
+    im.save(OUT + "item/" + name + ".png")
+
+DK = (40, 40, 45, 255); MD = (95, 95, 105, 255); LT = (170, 170, 180, 255)
+WD = (120, 80, 40, 255); WD2 = (80, 50, 25, 255); RD = (170, 20, 20, 255)
+
+def pistol(im):
+    rect(im, 3, 4, 12, 6, MD); rect(im, 3, 4, 12, 4, LT)
+    rect(im, 11, 4, 13, 5, DK); rect(im, 4, 7, 6, 12, WD); rect(im, 7, 7, 8, 8, DK)
+def smg(im):
+    rect(im, 2, 5, 13, 7, MD); rect(im, 2, 5, 13, 5, LT); rect(im, 13, 5, 14, 6, DK)
+    rect(im, 5, 8, 6, 13, DK); rect(im, 8, 8, 9, 10, DK); rect(im, 1, 6, 2, 8, WD)
+def ak(im):
+    rect(im, 3, 6, 14, 7, MD); rect(im, 3, 6, 14, 6, LT); rect(im, 0, 6, 3, 9, WD)
+    rect(im, 14, 5, 15, 6, DK); rect(im, 6, 8, 8, 14, WD2); rect(im, 10, 8, 11, 9, DK)
+    for i in range(4): im.putpixel((7 + i, 8 + i // 2), DK)
+def knife(im):
+    for i in range(8): rect(im, 4 + i, 10 - i, 5 + i, 11 - i, LT if i % 2 == 0 else (200, 200, 210, 255))
+    rect(im, 2, 11, 4, 13, WD); rect(im, 3, 10, 5, 10, DK)
+def bat(im):
+    for i in range(11): rect(im, 2 + i, 13 - i, 3 + i, 14 - i, WD if i < 6 else (150, 100, 55, 255))
+    rect(im, 10, 3, 12, 5, (150, 100, 55, 255)); im.putpixel((9, 5), LT); im.putpixel((11, 7), LT)
+def katana(im):
+    for i in range(12): rect(im, 3 + i, 12 - i, 3 + i, 12 - i, (210, 215, 225, 255)); im.putpixel((4 + i, 12 - i), LT)
+    rect(im, 1, 12, 3, 14, (30, 30, 30, 255)); rect(im, 3, 11, 4, 12, (200, 160, 40, 255))
+def gingerbread(im):
+    rect(im, 5, 2, 10, 5, (160, 100, 50, 255)); rect(im, 3, 6, 12, 9, (160, 100, 50, 255))
+    rect(im, 4, 10, 6, 14, (160, 100, 50, 255)); rect(im, 9, 10, 11, 14, (160, 100, 50, 255))
+    rect(im, 6, 3, 6, 3, (255, 255, 255, 255)); rect(im, 9, 3, 9, 3, (255, 255, 255, 255)); rect(im, 7, 7, 8, 7, RD)
+def pie(im):
+    rect(im, 2, 8, 13, 12, (200, 140, 70, 255)); rect(im, 3, 6, 12, 8, (225, 170, 95, 255))
+    rect(im, 4, 5, 11, 5, (225, 170, 95, 255)); rect(im, 6, 6, 9, 6, (150, 80, 40, 255)); rect(im, 5, 9, 10, 9, (150, 90, 45, 255))
+def candy(im):
+    rect(im, 5, 5, 10, 10, (230, 60, 120, 255)); rect(im, 6, 6, 9, 9, (255, 140, 190, 255))
+    rect(im, 2, 6, 4, 9, (255, 240, 240, 255)); rect(im, 11, 6, 13, 9, (255, 240, 240, 255))
+def medkit(im):
+    rect(im, 2, 4, 13, 12, (240, 240, 240, 255)); rect(im, 2, 4, 13, 4, (180, 180, 180, 255))
+    rect(im, 7, 5, 8, 11, RD); rect(im, 5, 7, 10, 8, RD); rect(im, 6, 2, 9, 3, DK)
+def music_box(im):
+    rect(im, 2, 7, 13, 13, WD); rect(im, 2, 5, 13, 7, (150, 100, 55, 255)); rect(im, 3, 4, 12, 4, WD2)
+    rect(im, 6, 9, 9, 10, (230, 200, 60, 255)); im.putpixel((4, 2), (255, 255, 255, 255)); im.putpixel((5, 1), (255, 255, 255, 255))
+
+for n, f in [("pistol", pistol), ("smg", smg), ("ak", ak), ("knife", knife), ("bat", bat), ("katana", katana),
+             ("gingerbread", gingerbread), ("pie", pie), ("candy", candy), ("medkit", medkit), ("music_box", music_box)]:
+    icon(n, f)
+print("icons ok")

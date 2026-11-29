@@ -35,20 +35,34 @@ public class MonsterModel extends EntityModel<LivingEntityRenderState> {
                 .cuboid(-5, -5, -10, 10, 10, 10), ModelTransform.pivot(0, 8, -12));
         head.addChild("jaw", ModelPartBuilder.create().uv(60, 0)
                 .cuboid(-4, 0, -9, 8, 3, 9)
-                .uv(60, 14).cuboid(-4, -2, -9, 1, 2, 1)
-                .uv(60, 14).cuboid(3, -2, -9, 1, 2, 1)
-                .uv(60, 14).cuboid(-1, -2, -9, 1, 2, 1),
+                .uv(60, 14).cuboid(-4, -4, -9, 1, 4, 1)
+                .uv(60, 14).cuboid(3, -4, -9, 1, 4, 1)
+                .uv(60, 14).cuboid(-1, -3, -9, 1, 3, 1),
                 ModelTransform.pivot(0, 3, 0));
         // рога
         head.addChild("horn_l", ModelPartBuilder.create().uv(100, 0).cuboid(0, -7, -1, 2, 7, 2),
                 ModelTransform.of(3, -4, -4, -0.4f, 0, 0.3f));
+        head.addChild("horn_l2", ModelPartBuilder.create().uv(100, 0).cuboid(0, -9, -1, 2, 9, 2),
+                ModelTransform.of(4, -3, -1, -0.8f, 0, 0.7f));
+        head.addChild("horn_r2", ModelPartBuilder.create().uv(100, 0).cuboid(-2, -9, -1, 2, 9, 2),
+                ModelTransform.of(-4, -3, -1, -0.8f, 0, -0.7f));
         head.addChild("horn_r", ModelPartBuilder.create().uv(100, 0).cuboid(-2, -7, -1, 2, 7, 2),
                 ModelTransform.of(-3, -4, -4, -0.4f, 0, -0.3f));
 
         // шипы на спине
-        for (int i = 0; i < 5; i++) {
-            root.addChild("spike" + i, ModelPartBuilder.create().uv(100, 20).cuboid(-1, -6, -1, 2, 7, 2),
-                    ModelTransform.of(0, 6, -8 + i * 5, 0.3f, 0, 0));
+        for (int i = 0; i < 9; i++) {
+            root.addChild("spike" + i, ModelPartBuilder.create().uv(100, 20).cuboid(-1, -9, -1, 2, 10, 2),
+                    ModelTransform.of(0, 6, -10 + i * 3.2f, 0.3f, 0, 0));
+        }
+        // боковые шипы на плечах
+        root.addChild("shoulder_l", ModelPartBuilder.create().uv(100, 20).cuboid(0, -8, -1, 2, 9, 2),
+                ModelTransform.of(5, 8, -8, 0, 0, 0.9f));
+        root.addChild("shoulder_r", ModelPartBuilder.create().uv(100, 20).cuboid(-2, -8, -1, 2, 9, 2),
+                ModelTransform.of(-5, 8, -8, 0, 0, -0.9f));
+        // шипы на хвосте
+        for (int i = 0; i < 3; i++) {
+            root.addChild("tspike" + i, ModelPartBuilder.create().uv(100, 20).cuboid(-1, -6, -1, 2, 7, 2),
+                    ModelTransform.of(0, 8.5f - i * 1.0f, 15 + i * 4, 0.9f, 0, 0));
         }
 
         root.addChild("tail", ModelPartBuilder.create().uv(80, 40).cuboid(-2, -2, 0, 4, 4, 14),

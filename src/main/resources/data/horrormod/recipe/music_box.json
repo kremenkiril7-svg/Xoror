@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PPP", "PNP", "PPP"], "key": {"P": "#minecraft:planks", "N": "minecraft:note_block"}, "result": {"id": "horrormod:music_box", "count": 1}}

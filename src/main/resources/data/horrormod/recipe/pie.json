@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "food", "ingredients": ["minecraft:wheat", "minecraft:wheat", "minecraft:cooked_beef", "minecraft:egg"], "result": {"id": "horrormod:pie", "count": 2}}

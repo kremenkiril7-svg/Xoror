@@ -1,5 +1,16 @@
 {
   "item.horrormod.statue": "Странная статуэтка",
   "entity.horrormod.statue": "Статуэтка",
-  "entity.horrormod.monster": "Пробуждённый"
+  "entity.horrormod.monster": "Пробуждённый",
+  "item.horrormod.pistol": "Пистолет",
+  "item.horrormod.smg": "Автомат",
+  "item.horrormod.ak": "АК-47",
+  "item.horrormod.knife": "Нож",
+  "item.horrormod.bat": "Бита",
+  "item.horrormod.katana": "Катана",
+  "item.horrormod.gingerbread": "Пряник",
+  "item.horrormod.pie": "Пирожок",
+  "item.horrormod.candy": "Конфета",
+  "item.horrormod.medkit": "Аптечка",
+  "item.horrormod.music_box": "Музыкальная шкатулка"
 }
