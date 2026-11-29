@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
@@ -111,7 +112,11 @@ public class HorrorScreen extends Screen {
             ctx.drawTextWithShadow(this.textRenderer,
                     Text.literal("Дружба: " + friend + "/100").formatted(Formatting.GREEN), x0 + w / 2, 34, 0xFFFFFFFF);
         }
-        ctx.drawTextWrapped(this.textRenderer, Text.literal(text), x0 + 10, 56, w - 20, 0xFFFFFFFF);
+        int ty = 56;
+        for (OrderedText line : this.textRenderer.wrapLines(Text.literal(text), w - 20)) {
+            ctx.drawTextWithShadow(this.textRenderer, line, x0 + 10, ty, 0xFFFFFFFF);
+            ty += 10;
+        }
     }
 
     @Override
