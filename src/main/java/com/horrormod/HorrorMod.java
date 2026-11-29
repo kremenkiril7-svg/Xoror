@@ -94,9 +94,9 @@ public class HorrorMod implements ModInitializer {
         PISTOL = reg("pistol", s -> new GunItem(s, GunItem.Kind.PISTOL), new Item.Settings().maxCount(1));
         SMG = reg("smg", s -> new GunItem(s, GunItem.Kind.SMG), new Item.Settings().maxCount(1));
         AK = reg("ak", s -> new GunItem(s, GunItem.Kind.AK), new Item.Settings().maxCount(1));
-        KNIFE = reg("knife", Item::new, new Item.Settings().sword(ToolMaterial.IRON, 1.0f, -1.2f));
-        BAT = reg("bat", Item::new, new Item.Settings().sword(ToolMaterial.WOOD, 4.0f, -2.8f));
-        KATANA = reg("katana", Item::new, new Item.Settings().sword(ToolMaterial.DIAMOND, 4.0f, -2.0f));
+        KNIFE = reg("knife", Item::new, ToolMaterial.IRON.applySwordSettings(new Item.Settings(), 1.0f, -1.2f));
+        BAT = reg("bat", Item::new, ToolMaterial.WOOD.applySwordSettings(new Item.Settings(), 4.0f, -2.8f));
+        KATANA = reg("katana", Item::new, ToolMaterial.DIAMOND.applySwordSettings(new Item.Settings(), 4.0f, -2.0f));
         GINGERBREAD = reg("gingerbread", Item::new, food(4, 0.4f));
         PIE = reg("pie", Item::new, food(7, 0.6f));
         CANDY = reg("candy", Item::new, food(2, 0.2f));
