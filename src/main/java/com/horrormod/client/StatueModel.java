@@ -38,7 +38,7 @@ public class StatueModel extends EntityModel<StatueRenderState> {
     public void setAngles(StatueRenderState state) {
         super.setAngles(state);
         float k = state.anger / 100f;
-        head.yaw = state.relativeHeadYaw * 0.017453292f;
+        head.yaw = state.yawDegrees * 0.017453292f;
         head.pitch = state.pitch * 0.017453292f;
         // руки поднимаются, когда она злится; голова дрожит
         rightArm.pitch = -1.6f * k;

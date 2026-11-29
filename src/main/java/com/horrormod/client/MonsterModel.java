@@ -80,7 +80,7 @@ public class MonsterModel extends EntityModel<LivingEntityRenderState> {
                     + MathHelper.sin(state.age * 0.1f + i) * 0.04f;
             lower[i].pitch = Math.max(0f, MathHelper.sin(f * 0.8f + phase)) * 0.8f * amp;
         }
-        head.yaw = state.relativeHeadYaw * 0.017453292f;
+        head.yaw = state.yawDegrees * 0.017453292f;
         head.pitch = state.pitch * 0.017453292f;
         jaw.pitch = 0.25f + (MathHelper.sin(state.age * 0.15f) + 1f) * 0.18f;
         tail.yaw = MathHelper.sin(state.age * 0.1f) * 0.35f;
